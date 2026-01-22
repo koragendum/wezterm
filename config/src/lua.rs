@@ -485,6 +485,8 @@ struct LuaFontAttributes {
     // to serde_lua, so we do a little fixup here ourselves in our from_lua impl.
     #[dynamic(default)]
     italic: Option<bool>,
+    #[dynamic(default)]
+    faint: bool,
 
     #[dynamic(default)]
     pub harfbuzz_features: Option<Vec<String>>,
@@ -576,6 +578,7 @@ fn font<'lua>(
             style: attrs.style,
             is_fallback: false,
             is_synthetic: false,
+            faint: attrs.faint,
             harfbuzz_features: attrs.harfbuzz_features,
             freetype_load_target: attrs.freetype_load_target,
             freetype_render_target: attrs.freetype_render_target,
@@ -625,6 +628,7 @@ fn font_with_fallback<'lua>(
                 style: attrs.style,
                 is_fallback: idx != 0,
                 is_synthetic: false,
+                faint: attrs.faint,
                 harfbuzz_features: attrs.harfbuzz_features,
                 freetype_load_target: attrs.freetype_load_target,
                 freetype_render_target: attrs.freetype_render_target,

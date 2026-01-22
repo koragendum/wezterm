@@ -378,6 +378,8 @@ pub struct FontAttributes {
     pub style: FontStyle,
     pub is_fallback: bool,
     pub is_synthetic: bool,
+    #[dynamic(default)]
+    pub faint: bool,
 
     #[dynamic(default)]
     pub harfbuzz_features: Option<Vec<String>>,
@@ -413,6 +415,7 @@ impl FontAttributes {
             style: FontStyle::Normal,
             is_fallback: false,
             is_synthetic: false,
+            faint: false,
             harfbuzz_features: None,
             freetype_load_target: None,
             freetype_render_target: None,
@@ -430,6 +433,7 @@ impl FontAttributes {
             style: FontStyle::Normal,
             is_fallback: true,
             is_synthetic: false,
+            faint: false,
             harfbuzz_features: None,
             freetype_load_target: None,
             freetype_render_target: None,
@@ -449,6 +453,7 @@ impl Default for FontAttributes {
             style: FontStyle::Normal,
             is_fallback: false,
             is_synthetic: false,
+            faint: false,
             harfbuzz_features: None,
             freetype_load_target: None,
             freetype_render_target: None,

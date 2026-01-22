@@ -256,7 +256,7 @@ impl LoadedFont {
             .map(|p| p.synthesize_dim)
             .unwrap_or(false);
         if synthesize_dim {
-            0.5
+            0.333_333_333
         } else {
             1.0
         }

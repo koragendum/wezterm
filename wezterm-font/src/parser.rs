@@ -789,6 +789,7 @@ impl ParsedFont {
         self.synthesize_dim = attr.weight < FontWeight::REGULAR
             && attr.weight < self.weight
             && self.weight >= FontWeight::REGULAR;
+        self.synthesize_dim |= attr.faint;
 
         match attr.assume_emoji_presentation {
             Some(assume) => {
